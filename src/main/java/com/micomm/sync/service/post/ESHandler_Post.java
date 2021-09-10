@@ -1,0 +1,54 @@
+package com.micomm.sync.service.post;
+
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.otter.canal.protocol.CanalEntry;
+import com.micomm.sync.app.*;
+import com.micomm.sync.service.DataParser;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
+
+@Component
+@Configuration
+@Slf4j
+public class ESHandler_Post {
+
+    @Autowired
+    private DataParser dataParser;
+
+    @Autowired
+    private PostService postService;
+
+    private void firstAdd(String tableName,JSONObject jsonObject)  {
+        postService.updateOrSaveProductSearch(JSONObject.parseObject(jsonObject.toJSONString(), Post_All.class));
+        log.info("es首次插入数据成功........... {}", jsonObject);
+    }
+
+
+    public JSONObject dataParse(CanalEntry.RowData rowData,boolean after) {
+        return dataParser.parse(rowData,after);
+    }
+
+    /**
+     * 修改数据对象列表
+     *
+     * @param dataJson
+     * @param updateColoum 根据哪一列修改
+     */
+    public void updateFromListByKey(String tableName,JSONObject dataJson, String updateColoum)  {
+        postService.updateOrSaveProductSearch(JSONObject.parseObject(dataJson.toJSONString(), Post_All.class));
+    }
+
+    /**
+     * 增加一个对象到列表
+     *
+     * @param dataJson
+     */
+    public void addFromList(String tableName,JSONObject dataJson) {
+        firstAdd(tableName,dataJson);
+    }
+
+
+
+}

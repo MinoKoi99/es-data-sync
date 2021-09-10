@@ -1,0 +1,32 @@
+canal:
+  host: 127.0.0.1 #host ip,不填默认为127.0.0.1
+  port: 11111 #端口号, 不填默认为1111
+  destination: example #不填默认为example
+  userName: canal #不填默认为example
+  password: canal #不填默认为example
+  batchSize: 1000 #批次, 不填默认为1000
+  filter: feedback_platform.proposals,feedback_platform.comm_posts  #数据库,表过滤器,多个过滤器用逗号隔开 不填默认为全部数据库和表
+  custom: true #true 为自定义表处理 , false为全局统一处理
+  init: false
+spring:
+  datasource:
+    url: jdbc:mysql://192.168.1.215:3306/feedback_platform?useUnicode=false&characterEncoding=UTF-8&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 3
+      maximum-pool-size: 10
+      max-lifetime: 60000
+      connection-test-query: SELECT 1
+logging:
+  config: classpath:log4j2-spring.xml
+  level:
+    root: debug
+server:
+  port: 8099
+
+elasticsearch:
+  host: 192.168.1.215
+  port: 9200
+
